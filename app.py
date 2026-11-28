@@ -6,7 +6,7 @@ import io
 from datetime import datetime
 
 # ---------------------------------------------------------
-# 1. PAGE CONFIGURATION & WHITE INTERFACE BRANDING
+# 1. PAGE CONFIGURATION & BRANDING (GREEN THEME)
 # ---------------------------------------------------------
 st.set_page_config(
     page_title="Urban Gardening Mom | Financial Reconciliation",
@@ -14,29 +14,36 @@ st.set_page_config(
     layout="wide"
 )
 
-# Clean white theme styling
+# Custom Green Theme CSS (#165328 Brand Green Background)
 st.markdown("""
     <style>
+    /* Main Background & Text Colors */
     .stApp {
-        background-color: #FFFFFF;
-        color: #1F2937;
+        background-color: #165328;
+        color: #FFFFFF;
     }
-    .main-header {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        padding-bottom: 20px;
-        border-bottom: 2px solid #E5E7EB;
-        margin-bottom: 25px;
-    }
+    
+    /* Title and Subtitles */
     .main-title {
-        color: #165328;
+        color: #FFFFFF !important;
         font-family: 'Helvetica Neue', sans-serif;
         font-weight: 700;
         margin: 0;
     }
+    h1, h2, h3, h4, h5, h6, p, label, .stCaption {
+        color: #FFFFFF !important;
+    }
+
+    /* Input & Card Containers */
+    div[data-testid="stFileUploader"], div[data-baseweb="input"] {
+        background-color: #0F381B !important;
+        border: 1px solid #277A3F !important;
+        border-radius: 8px;
+    }
+
+    /* Buttons */
     div.stButton > button:first-child {
-        background-color: #165328;
+        background-color: #ED6A6A;
         color: white;
         font-weight: bold;
         border-radius: 8px;
@@ -44,7 +51,7 @@ st.markdown("""
         border: none;
     }
     div.stButton > button:first-child:hover {
-        background-color: #ed6a6a;
+        background-color: #D65555;
         color: white;
     }
     </style>
@@ -55,7 +62,6 @@ st.markdown("""
 # ---------------------------------------------------------
 col_logo, col_title = st.columns([1, 4])
 with col_logo:
-    # Displays logo if available locally or from upload
     try:
         st.image("image_31d4df.jpg", width=110)
     except Exception:
@@ -68,15 +74,16 @@ with col_title:
 st.divider()
 
 # ---------------------------------------------------------
-# 3. INPUT CONTROLS: FILE UPLOAD & DATE RANGE SELECTOR
+# 3. INPUT CONTROLS: 4 FILE UPLOADERS & DATE RANGE SELECTOR
 # ---------------------------------------------------------
 col_left, col_right = st.columns([3, 2])
 
 with col_left:
     st.subheader("1. Upload Variable File Inputs")
-    shopee_order_file = st.file_uploader("Shopee Completed Orders Export (.xlsx)", type=["xlsx"])
-    shopee_wallet_file = st.file_uploader("Shopee Wallet Transaction Statement (.xlsx)", type=["xlsx"])
-    lazada_stmt_file = st.file_uploader("Lazada Financial Overview / Transaction Report (.xlsx)", type=["xlsx"])
+    shopee_order_file = st.file_uploader("1. Shopee Completed Orders Export (.xlsx)", type=["xlsx"])
+    shopee_income_file = st.file_uploader("2. Shopee Income Released Report (.xlsx)", type=["xlsx"])
+    shopee_wallet_file = st.file_uploader("3. Shopee Balance / Wallet Transaction Report (.xlsx)", type=["xlsx"])
+    lazada_stmt_file = st.file_uploader("4. Lazada Financial Overview / Transaction Report (.xlsx)", type=["xlsx"])
 
 with col_right:
     st.subheader("2. Filter Parameters")
@@ -93,10 +100,10 @@ with col_right:
 # 4. PROCESSING LOGIC ON CLICK
 # ---------------------------------------------------------
 if run_calc:
-    if not (shopee_order_file and shopee_wallet_file and lazada_stmt_file):
-        st.error("⚠️ Please upload all three required file exports before running the calculation.")
+    if not (shopee_order_file and shopee_income_file and shopee_wallet_file and lazada_stmt_file):
+        st.error("⚠️ Please upload all four required file exports before running the calculation.")
     else:
-        with st.spinner("Processing multi-channel data and generating audit workbook..."):
+        with st.spinner("Processing 4-file e-commerce datasets and generating audit workbook..."):
             
             # --- Parse Shopee Orders ---
             so_wb = openpyxl.load_workbook(shopee_order_file, data_only=True)
